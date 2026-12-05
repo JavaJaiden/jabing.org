@@ -61,15 +61,13 @@ ICON = {
     'chev': '<path d="m9 5 7 7-7 7"/>',
     'tick': '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 }
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 CORNER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg>'
 MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M19 10v8.5a4 4 0 0 1-8 0"/></svg>'
 
 STRIP = [('phone', 'Designed for phones first'), ('bolt', 'Fast, hand-built pages'), ('key', 'A site you own'),
          ('check', 'Every page checked before launch'), ('layers', 'Redesigns that keep every page'),
          ('tool', 'Updates after launch')]
-
-WHO = [('Local businesses', 'metal-men'), ('Nonprofits', 'stem-space'), ('Startups', 'erinys'),
-       ('Apps and products', 'notestudo'), ('Tools for the trades', 'hvac-t')]
 
 # Per service: icon, tags, the site shown beside it (None: a list instead), and true extra facts about that site.
 SERVICE_EXTRA = {
@@ -96,20 +94,19 @@ def strip():
     return '\n'.join([items(False), items(True)])
 
 
+def visit(p):
+    """Attributes for a link that opens a project's live site in a new tab."""
+    return f'href="{esc(p["url"])}" target="_blank" rel="noopener"'
+
+
 def collage():
-    return '\n'.join([
-        '      ' + img('metal-men', 'desktop', 'c1'),
-        '      ' + img('stem-space', 'desktop', 'c2'),
-        '      ' + img('hvac-t', 'phone', 'c3'),
-    ])
-
-
-def who():
+    # Every picture here opens its site, so only live sites go in.
     out = []
-    for label, slug in WHO:
+    for slug, view, cls in (('metal-men', 'desktop', 'c1'), ('baltimore-dynamics', 'desktop', 'c2'), ('hvac-t', 'phone', 'c3')):
         p = BY[slug]
-        out.append(f'      <figure class="who-card">{img(slug, "phone", alt=p["name"] + " website on a phone")}'
-                   f'<figcaption><b>{esc(label)}</b><span>Like {esc(p["name"])}</span></figcaption></figure>')
+        assert p['url'], slug
+        alt = p['name'] + ' website (opens in a new tab)'
+        out.append(f'      <a class="shot {cls}" {visit(p)}>{img(slug, view, alt=alt)}</a>')
     return '\n'.join(out)
 
 
@@ -151,7 +148,8 @@ def panels():
         out.append(f'        <div class="panel{on}"><div class="pc"><p class="pc-top">{svg(ICON["menu"], "")}Our work</p>'
                    f'<p class="pc-crumb">Example{svg(ICON["chev"], "")}<b>{esc(p["name"])}</b></p>'
                    f'<p class="pc-row"><i>{svg(ICON["globe"], "")}</i>{esc(p["domain"])}</p><dl>{dl}</dl>'
-                   f'{img(slug, "desktop", "pc-img")}</div></div>')
+                   + (f'<a class="pc-shot" {visit(p)} tabindex="-1">{img(slug, "desktop", "pc-img")}</a>' if live
+                      else img(slug, "desktop", "pc-img")) + '</div></div>')
     return '\n'.join(out)
 
 
@@ -159,25 +157,31 @@ def cases():
     out = []
     for p in (BY[s] for s in WORK_ORDER):
         s = p['slug']
+        shots = f'{img(s, "desktop", "d", p["alt"])}{img(s, "phone", "p")}'
         if p['url']:
-            status = ('Live', 'Status')
-            tail = (f'<a class="go" href="{esc(p["url"])}" target="_blank" rel="noopener">{CORNER}'
+            # The picture, the name and the domain box all open the site.
+            name = f'<a {visit(p)}>{esc(p["name"])}<span class="sr"> (opens in a new tab)</span></a>'
+            pic_html = (f'<a class="case-pic" {visit(p)} tabindex="-1">{shots}'
+                        f'<span class="open" aria-hidden="true">Open site {ARROW}</span></a>')
+            site = f'<a class="fact" {visit(p)} tabindex="-1"><b>{esc(p["domain"])}</b><span>Website</span></a>'
+            status = 'Live'
+            tail = (f'<a class="go" {visit(p)}>{CORNER}'
                     f'<span>Visit {esc(p["domain"])}</span><span class="sr"> (opens in a new tab)</span></a>')
-            site_label = 'Website'
         else:
-            status = ('Launching soon', 'Status')
+            name = esc(p['name'])
+            pic_html = f'<div class="case-pic">{shots}</div>'
+            site = f'<div class="fact"><b>{esc(p["domain"])}</b><span>New site for</span></div>'
+            status = 'Launching soon'
             tail = '<p class="note">The new site is built. The old one is still up, so there is no link yet.</p>'
-            site_label = 'New site for'
         out.append(
             f'        <article class="case" aria-labelledby="case-{s}">\n'
             f'          <p class="tag">{esc(p["kind"])}</p>\n'
-            f'          <h3 id="case-{s}">{esc(p["name"])}</h3>\n'
+            f'          <h3 id="case-{s}">{name}</h3>\n'
             f'          <div class="case-in">\n'
-            f'            <div class="case-pic">{img(s, "desktop", "d", p["alt"])}{img(s, "phone", "p")}</div>\n'
+            f'            {pic_html}\n'
             f'            <div class="case-info">\n'
             f'              <p class="k">What it is</p><p class="v">{esc(p["blurb"])}</p>\n'
-            f'              <div class="facts"><div><b>{esc(p["domain"])}</b><span>{site_label}</span></div>'
-            f'<div><b>{status[0]}</b><span>{status[1]}</span></div>{tail}</div>\n'
+            f'              <div class="facts">{site}<div class="fact"><b>{status}</b><span>Status</span></div>{tail}</div>\n'
             f'            </div>\n'
             f'          </div>\n'
             f'        </article>')
@@ -209,7 +213,6 @@ fill(os.path.join(HERE, 'template.html'), os.path.join(SITE, 'index.html'), {
     'MARK': MARK,
     'STRIP': strip(),
     'COLLAGE': collage(),
-    'WHO': who(),
     'SERVICES': services(),
     'PANELS': panels(),
     'CASES': cases(),
@@ -221,5 +224,5 @@ fill(os.path.join(HERE, 'template.html'), os.path.join(SITE, 'index.html'), {
 
 # GitHub Pages: serve the files as they are, on jabing.org.
 with open(os.path.join(SITE, 'CNAME'), 'w') as f:
-    f.write('jabing.org\n')
+    f.write('jabing.org')
 open(os.path.join(SITE, '.nojekyll'), 'w').close()
