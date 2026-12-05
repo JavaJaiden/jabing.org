@@ -4,6 +4,7 @@ The docs folder is self-contained: the pictures it uses are copied into docs/ass
 Run:  python src/build.py
 """
 import os
+import re
 import shutil
 import sys
 
@@ -221,6 +222,29 @@ fill(os.path.join(HERE, 'template.html'), os.path.join(SITE, 'index.html'), {
     'STAIRS': stairs(),
     'NEEDS': needs(),
 })
+
+
+def keep_words_whole(html):
+    """Wrap hyphenated words in visible body text in <span class="nw"> so a line never ends on a hyphen."""
+    start = html.index('>', html.index('<body')) + 1
+    head, body = html[:start], html[start:]
+    parts = re.split(r'(<[^>]+>)', body)
+    skip = 0
+    for i, part in enumerate(parts):
+        if part.startswith('<'):
+            tag = re.match(r'</?\s*([a-zA-Z0-9]+)', part)
+            if tag and tag.group(1).lower() in ('script', 'style', 'textarea', 'svg', 'title'):
+                skip += -1 if part.startswith('</') else (0 if part.endswith('/>') else 1)
+        elif not skip and '-' in part:
+            parts[i] = re.sub(r'(?<![\w&#-])(\w+(?:-\w+)+)(?![\w-])', r'<span class="nw">\1</span>', part)
+    return head + ''.join(parts)
+
+
+out_path = os.path.join(SITE, 'index.html')
+with open(out_path) as f:
+    page = f.read()
+with open(out_path, 'w') as f:
+    f.write(keep_words_whole(page))
 
 # GitHub Pages: serve the files as they are, on jabing.org.
 with open(os.path.join(SITE, 'CNAME'), 'w') as f:
