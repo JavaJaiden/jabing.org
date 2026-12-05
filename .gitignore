@@ -1,0 +1,11 @@
+# Drafts and local checking tools stay out of the repo.
+/versions/
+/previews/
+/index.html
+/tools/gallery.py
+/tools/text.py
+/tools/shoot.py
+__pycache__/
+.DS_Store
+/brief.md
+/assets/contact-sheet-*.jpg
