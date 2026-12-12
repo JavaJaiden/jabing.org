@@ -11,7 +11,6 @@
 <meta property="og:title" content="Jabing | Websites for local business">
 <meta property="og:description" content="Jabing designs, builds and looks after websites for local businesses, nonprofits and startups.">
 <meta name="theme-color" content="#000000">
-<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23f3ffc9' stroke-width='2.6'/%3E%3Cpath d='M18.4 10.5v7.2a3.4 3.4 0 0 1-6.8 0' fill='none' stroke='%23f3ffc9' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,7 +175,7 @@ h1 { font-size: clamp(46px, 5.5vw, 90px); line-height: 1.04; letter-spacing: -.0
   background: radial-gradient(90% 80% at 100% 0%, #f1b593, rgba(241, 181, 147, 0) 70%), radial-gradient(80% 70% at 0% 100%, #c96f6a, rgba(201, 111, 106, 0) 70%), radial-gradient(60% 60% at 70% 80%, #b7c58b, rgba(183, 197, 139, 0) 70%), #e4ab95; }
 .panel { position: absolute; inset: 30px 52px; display: flex; align-items: center; opacity: 0; translate: 0 14px; transition: opacity .5s ease, translate .6s var(--ease); pointer-events: none; }
 .panel.on { opacity: 1; translate: 0 0; pointer-events: auto; }
-.pc { width: 100%; background: #f6fbe5; color: #2a2e24; border-radius: 18px; padding: 26px 30px 30px; box-shadow: 0 30px 60px -30px rgba(70, 30, 20, .5); }
+.pc { width: 100%; max-width: 440px; margin-inline: auto; background: #f6fbe5; color: #2a2e24; border-radius: 18px; padding: 26px 30px 30px; box-shadow: 0 30px 60px -30px rgba(70, 30, 20, .5); }
 .pc-top { display: flex; align-items: center; gap: 12px; font-size: 18px; color: #45493c; }
 .pc-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .pc-crumb { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 16px; color: #6b705f; }
@@ -192,7 +191,7 @@ h1 { font-size: clamp(46px, 5.5vw, 90px); line-height: 1.04; letter-spacing: -.0
 .pc-shot { display: block; margin-top: 24px; border-radius: 10px; overflow: hidden; transition: box-shadow .3s; }
 .pc-shot:hover { box-shadow: 0 0 0 2px #4c5440; }
 .pc-shot .pc-img { margin-top: 0; }
-.pc-img { display: block; margin-top: 24px; border-radius: 10px; aspect-ratio: 16 / 7; width: 100%; object-fit: cover; object-position: top; }
+.pc-img { display: block; margin-top: 24px; border-radius: 10px; aspect-ratio: 16 / 10; width: 100%; object-fit: contain; }
 .pc-list { margin-top: 22px; }
 .pc-list li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(42, 46, 36, .14); font-size: 17px; }
 .pc-list svg { width: 20px; height: 20px; fill: none; stroke: #4c5440; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -206,16 +205,15 @@ h1 { font-size: clamp(46px, 5.5vw, 90px); line-height: 1.04; letter-spacing: -.0
 .case h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .14em; text-decoration-thickness: 2px; transition: text-decoration-color .25s; }
 .case h3 a:hover { text-decoration-color: currentColor; }
 .case-in { display: grid; grid-template-columns: minmax(0, 630fr) minmax(0, 690fr); margin-top: 40px; background: #000; border-radius: 22px; overflow: hidden; }
-.case-pic { position: relative; display: block; min-height: 440px; overflow: hidden; }
-a.case-pic .d, a.case-pic .p { transition: transform .8s var(--ease); }
-a.case-pic:hover .d { transform: scale(1.025); }
+.case-pic { position: relative; display: block; align-self: center; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
+a.case-pic .p { transition: transform .8s var(--ease); }
 a.case-pic:hover .p { transform: translateY(-6px); }
 .case-pic .open { position: absolute; right: 16px; top: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; background: rgba(0, 0, 0, .8); color: var(--cream); font-size: 14px; opacity: 0; translate: 0 -6px; transition: opacity .3s, translate .4s var(--ease); pointer-events: none; }
 .case-pic .open svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 a.case-pic:hover .open { opacity: 1; translate: 0 0; }
-@media (hover: none) { .case-pic .open { opacity: 1; translate: 0 0; right: 10px; top: 10px; padding: 5px 10px; font-size: 12.5px; } }
-.case-pic .d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 22px 0 22px 0; }
-.case-pic .p { position: absolute; right: 20px; bottom: 20px; width: 20%; min-width: 92px; border-radius: 14px; border: 3px solid #000; box-shadow: 0 20px 40px -14px rgba(0, 0, 0, .8); }
+@media (hover: none) { .case-pic .open { opacity: 1; translate: 0 0; right: auto; top: auto; left: 10px; bottom: 10px; padding: 5px 10px; font-size: 12.5px; } }
+.case-pic .d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 22px 0 22px 0; }
+.case-pic .p { position: absolute; right: 3%; bottom: 5%; width: 16%; border-radius: 14px; border: 3px solid #000; box-shadow: 0 20px 40px -14px rgba(0, 0, 0, .8); }
 .case-info { display: flex; flex-direction: column; padding: 30px; }
 .case-info .k { font-size: 15px; color: var(--dim); }
 .case-info .v { margin-top: 8px; font-size: 19px; color: var(--cream); max-width: 30em; text-wrap: pretty; }
@@ -225,7 +223,7 @@ a.case-pic:hover .open { opacity: 1; translate: 0 0; }
 a.fact { color: inherit; text-decoration: none; }
 a.fact:hover { border-color: var(--lime); background: rgba(239, 252, 195, .04); }
 .facts b { display: block; color: var(--cream); font-weight: 400; font-size: min(21px, calc((100cqi - 42px) / 10.8)); letter-spacing: -.01em; white-space: nowrap; }
-.facts span { display: block; margin-top: 4px; font-size: 14.5px; }
+.facts .fact > span, .facts .go > span:not(.sr) { display: block; margin-top: 4px; font-size: 14.5px; }
 .facts .go { margin-left: auto; padding: 0 0 10px; }
 .facts .note { margin-left: auto; max-width: 17em; font-size: 15px; padding-bottom: 6px; }
 .work-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 30px 30px 0; }
@@ -341,8 +339,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .ticks { gap: 28px; }
   .svc-grid { grid-template-columns: 1fr; }
   .svc-panel { display: none; }
-  .case-in { grid-template-columns: 1fr; }
-  .case-pic { min-height: 0; aspect-ratio: 16 / 10; }
+  .case-in { grid-template-columns: minmax(0, 1fr); }
   .method { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -362,7 +359,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .hero .glow .b5 { width: 120%; right: -70%; bottom: -12%; }
   .hero .glow .orb, .hero .glow .rim { width: 165%; top: 34%; }
   .work-foot .btn { order: 3; width: 100%; }
-  .case-pic .p { width: 23%; min-width: 0; right: 12px; bottom: 12px; border-width: 2px; border-radius: 9px; }
+  .case-pic .p { width: 17%; border-width: 2px; border-radius: 9px; }
   .hero-in { position: relative; flex-direction: column; align-items: flex-start; gap: 30px; padding: 120px 24px 30px; margin-top: auto; }
   .hero-acts { justify-content: flex-start; }
   .hero-shell { display: flex; flex-direction: column; }
@@ -442,8 +439,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   </div>
   <div class="strip" aria-label="What you get">
     <div class="strip-run">
-      <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Designed for phones first</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg>Fast, <span class="nw">hand-built</span> pages</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7M17 6.5l2.5 2.5M14.5 9l2 2"/></svg>A site you own</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>Every page checked before launch</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Redesigns that keep every page</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5a4.5 4.5 0 0 0 4.9 6.2L11 19.6a2.2 2.2 0 0 1-3.1-3.1l8.9-8.9A4.5 4.5 0 0 1 15 4.5z"/></svg>Updates after launch</li></ul>
-      <ul aria-hidden="true"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Designed for phones first</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg>Fast, <span class="nw">hand-built</span> pages</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7M17 6.5l2.5 2.5M14.5 9l2 2"/></svg>A site you own</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>Every page checked before launch</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Redesigns that keep every page</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5a4.5 4.5 0 0 0 4.9 6.2L11 19.6a2.2 2.2 0 0 1-3.1-3.1l8.9-8.9A4.5 4.5 0 0 1 15 4.5z"/></svg>Updates after launch</li></ul>
+      <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Designed for phones first</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg><span>Fast, <span class="nw">hand-built</span> pages</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7M17 6.5l2.5 2.5M14.5 9l2 2"/></svg><span>A site you own</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Every page checked before launch</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Redesigns that keep every page</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5a4.5 4.5 0 0 0 4.9 6.2L11 19.6a2.2 2.2 0 0 1-3.1-3.1l8.9-8.9A4.5 4.5 0 0 1 15 4.5z"/></svg><span>Updates after launch</span></li></ul>
+      <ul aria-hidden="true"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Designed for phones first</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg><span>Fast, <span class="nw">hand-built</span> pages</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.7-8.7M17 6.5l2.5 2.5M14.5 9l2 2"/></svg><span>A site you own</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Every page checked before launch</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Redesigns that keep every page</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5a4.5 4.5 0 0 0 4.9 6.2L11 19.6a2.2 2.2 0 0 1-3.1-3.1l8.9-8.9A4.5 4.5 0 0 1 15 4.5z"/></svg><span>Updates after launch</span></li></ul>
     </div>
   </div>
 </header>
@@ -494,7 +491,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div class="case-in">
             <a class="case-pic" href="https://baltimoredynamics.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/baltimore-dynamics-desktop.webp" alt="Baltimore Dynamics home page: Mr. Trash Wheel, a googly-eyed water wheel, floating on calm water." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/baltimore-dynamics-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">Rovers for the pipes under the street. Aircraft that put water on fires.</p>
+              <p class="k">What it is</p><p class="v">The team behind underground inspection rovers and firefighting aircraft shows how its work began with Mr. Trash Wheel.</p>
               <div class="facts"><a class="fact" href="https://baltimoredynamics.com/" target="_blank" rel="noopener" tabindex="-1"><b>baltimoredynamics.com</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://baltimoredynamics.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit baltimoredynamics.com</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -505,7 +502,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div class="case-in">
             <a class="case-pic" href="https://trynexus.cc/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/nexus-desktop.webp" alt="Nexus home page: a bright blue screen with the headline &quot;See how the work was made.&quot; above a class report." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/nexus-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">Shows teachers how homework was actually done, and where the class is stuck.</p>
+              <p class="k">What it is</p><p class="v">The Work extension lets teachers replay how students wrote an assignment and see which ideas they can explain.</p>
               <div class="facts"><a class="fact" href="https://trynexus.cc/" target="_blank" rel="noopener" tabindex="-1"><b>trynexus.cc</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://trynexus.cc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit trynexus.cc</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -514,9 +511,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="tag">App site</p>
           <h3 id="case-notestudo"><a href="https://notestudo.com/" target="_blank" rel="noopener">NoTestudo<span class="sr"> (opens in a new tab)</span></a></h3>
           <div class="case-in">
-            <a class="case-pic" href="https://notestudo.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/notestudo-desktop.webp" alt="NoTestudo home page: a turtle in round glasses walks a lit path under a night sky, next to a phone showing a weekly study goal." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/notestudo-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            <a class="case-pic" href="https://notestudo.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/notestudo-desktop.webp" alt="NoTestudo home page: a turtle in round glasses walks a path at sunset beside a phone showing weekly goals." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/notestudo-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">A free iPhone habit tracker, made at the University of Maryland, that counts your visits for you.</p>
+              <p class="k">What it is</p><p class="v">An iPhone habit tracker built at UMD. Visits to places like the library or gym count toward weekly goals. The waitlist is open.</p>
               <div class="facts"><a class="fact" href="https://notestudo.com/" target="_blank" rel="noopener" tabindex="-1"><b>notestudo.com</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://notestudo.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit notestudo.com</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -525,9 +522,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="tag">Local business</p>
           <h3 id="case-metal-men"><a href="https://metalmenllc.com/" target="_blank" rel="noopener">Metal Men LLC<span class="sr"> (opens in a new tab)</span></a></h3>
           <div class="case-in">
-            <a class="case-pic" href="https://metalmenllc.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/metal-men-desktop.webp" alt="Metal Men LLC home page: a crane against a stormy sky beside the headline &quot;Go with someone who’s been there.&quot;" width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/metal-men-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            <a class="case-pic" href="https://metalmenllc.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/metal-men-desktop.webp" alt="Metal Men LLC home page: the headline &quot;Complete HVAC, mechanical, and general contracting services&quot; above a crane setting a rooftop unit." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/metal-men-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">An 8(a)-certified federal general contractor in Baltimore, with its own mechanical and HVAC crew.</p>
+              <p class="k">What it is</p><p class="v">An 8(a)-certified Baltimore contractor providing HVAC, mechanical and general contracting services for federal agencies.</p>
               <div class="facts"><a class="fact" href="https://metalmenllc.com/" target="_blank" rel="noopener" tabindex="-1"><b>metalmenllc.com</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://metalmenllc.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit metalmenllc.com</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -536,9 +533,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="tag">Web app</p>
           <h3 id="case-hvac-t"><a href="https://hvac-t.com/" target="_blank" rel="noopener">HVACT<span class="sr"> (opens in a new tab)</span></a></h3>
           <div class="case-in">
-            <a class="case-pic" href="https://hvac-t.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/hvac-t-desktop.webp" alt="HVACT home page: a rooftop HVAC unit beside a serial-number search box, under the headline &quot;Every HVAC unit has a history.&quot;" width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/hvac-t-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            <a class="case-pic" href="https://hvac-t.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/hvac-t-desktop.webp" alt="HVACT home page: the headline &quot;Every HVAC unit has a history.&quot; over a serial-number search box and a sample unit report." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/hvac-t-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">Look up any HVAC unit by serial number: its history, manuals and wiring diagrams.</p>
+              <p class="k">What it is</p><p class="v">Technicians can look up an HVAC unit by serial number to find its service history, manuals and wiring diagrams.</p>
               <div class="facts"><a class="fact" href="https://hvac-t.com/" target="_blank" rel="noopener" tabindex="-1"><b><span class="nw">hvac-t</span>.com</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://hvac-t.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit <span class="nw">hvac-t</span>.com</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -550,7 +547,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
             <div class="case-pic"><img class="d" src="assets/work/stem-space-desktop.webp" alt="STEM Space redesign: a photo of students at a robotics table, shown as a planet with a pink ring, beside &quot;STEM is for everyone.&quot;" width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/stem-space-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></div>
             <div class="case-info">
               <p class="k">What it is</p><p class="v"><span class="nw">Hands-on</span> robotics, engineering and space science in Pasadena, Maryland. A <span class="nw">42-page</span> redesign.</p>
-              <div class="facts"><div class="fact"><b>thestemspace.org</b><span>New site for</span></div><div class="fact"><b>Launching soon</b><span>Status</span></div><p class="note">The new site is built. The old one is still up, so there is no link yet.</p></div>
+              <div class="facts"><div class="fact"><b>thestemspace.org</b><span>New site for</span></div><div class="fact"><b>Preview</b><span>Status</span></div><p class="note">This preview shows our redesign. STEM Space still uses its original site.</p></div>
             </div>
           </div>
         </article>
@@ -560,7 +557,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div class="case-in">
             <a class="case-pic" href="https://narb.cc/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/narb-desktop.webp" alt="narb home page: a teal ribbon of light behind the headline &quot;narb builds AI products people actually use.&quot;" width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/narb-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">The company site for narb, the <span class="nw">student-founded</span> company behind most of this list. Rebuilt by hand, off Framer.</p>
+              <p class="k">What it is</p><p class="v">The student founders of narb share their six products and the latest company news on a site we moved off Framer.</p>
               <div class="facts"><a class="fact" href="https://narb.cc/" target="_blank" rel="noopener" tabindex="-1"><b>narb.cc</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://narb.cc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit narb.cc</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -571,7 +568,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div class="case-in">
             <a class="case-pic" href="https://www.erinys.ai/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/erinys-desktop.webp" alt="Erinys home page: a dark stone angel beside the headline &quot;Welcome to the firm you almost started.&quot;" width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/erinys-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">A startup that launches and runs <span class="nw">AI-native</span> law firms.</p>
+              <p class="k">What it is</p><p class="v">Erinys helps lawyers start their own firms and use AI to run <span class="nw">day-to-day</span> operations.</p>
               <div class="facts"><a class="fact" href="https://www.erinys.ai/" target="_blank" rel="noopener" tabindex="-1"><b>erinys.ai</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://www.erinys.ai/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit erinys.ai</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -582,7 +579,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <div class="case-in">
             <a class="case-pic" href="https://narb.cc/surety" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/surety-desktop.webp" alt="Surety case files: a row of athlete portraits, each with the sum they lost." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/surety-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">Athlete financial case files, and a field guide to life after sport.</p>
+              <p class="k">What it is</p><p class="v">A collection of 125 athlete case studies and a field guide to managing money after a sports career.</p>
               <div class="facts"><a class="fact" href="https://narb.cc/surety" target="_blank" rel="noopener" tabindex="-1"><b>narb.cc/surety</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://narb.cc/surety" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit narb.cc/surety</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -591,9 +588,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
           <p class="tag">Product site</p>
           <h3 id="case-starlarp"><a href="https://starlarp.com/" target="_blank" rel="noopener">StarLarp<span class="sr"> (opens in a new tab)</span></a></h3>
           <div class="case-in">
-            <a class="case-pic" href="https://starlarp.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/starlarp-desktop.webp" alt="StarLarp home page: a cartoon underground base with a room for each part of your day." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/starlarp-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            <a class="case-pic" href="https://starlarp.com/" target="_blank" rel="noopener" tabindex="-1"><img class="d" src="assets/work/starlarp-desktop.webp" alt="StarLarp home page: the headline &quot;Your life, run by a crew of AI pets with real jobs.&quot; above a sample crew chat planning the week." width="1440" height="900" loading="lazy" decoding="async"><img class="p" src="assets/work/starlarp-phone.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <div class="case-info">
-              <p class="k">What it is</p><p class="v">A <span class="nw">one-minute</span> daily <span class="nw">check-in</span> that turns your day into quests, with an AI crew.</p>
+              <p class="k">What it is</p><p class="v">A crew of AI pets helps students plan study sessions, fit in workouts and shop for meals on a budget.</p>
               <div class="facts"><a class="fact" href="https://starlarp.com/" target="_blank" rel="noopener" tabindex="-1"><b>starlarp.com</b><span>Website</span></a><div class="fact"><b>Live</b><span>Status</span></div><a class="go" href="https://starlarp.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v10h14"/><path d="m15 10 4 4-4 4"/></svg><span>Visit starlarp.com</span><span class="sr"> (opens in a new tab)</span></a></div>
             </div>
           </div>
@@ -690,10 +687,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
         </div>
       </div>
       <div class="svc-panel" aria-hidden="true">
-        <div class="panel on"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>Metal Men LLC</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i>metalmenllc.com</p><dl><dt>Status:</dt><dd><span class="chip">Live</span></dd><dt>Type:</dt><dd>Local business</dd></dl><a class="pc-shot" href="https://metalmenllc.com/" target="_blank" rel="noopener" tabindex="-1"><img class="pc-img" src="assets/work/metal-men-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a></div></div>
-        <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>STEM Space</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i>thestemspace.org</p><dl><dt>Status:</dt><dd><span class="chip soon">Launching soon</span></dd><dt>Type:</dt><dd>Nonprofit redesign</dd><dt>Pages:</dt><dd>42, each checked against the old site</dd></dl><img class="pc-img" src="assets/work/stem-space-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></div></div>
-        <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>narb</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i>narb.cc</p><dl><dt>Status:</dt><dd><span class="chip">Live</span></dd><dt>Type:</dt><dd>Company site</dd><dt>Moved from:</dt><dd>Framer</dd></dl><a class="pc-shot" href="https://narb.cc/" target="_blank" rel="noopener" tabindex="-1"><img class="pc-img" src="assets/work/narb-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a></div></div>
-        <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>HVACT</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span class="nw">hvac-t</span>.com</p><dl><dt>Status:</dt><dd><span class="chip">Live</span></dd><dt>Type:</dt><dd>Web app</dd></dl><a class="pc-shot" href="https://hvac-t.com/" target="_blank" rel="noopener" tabindex="-1"><img class="pc-img" src="assets/work/hvac-t-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a></div></div>
+        <div class="panel on"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>Metal Men LLC</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span>metalmenllc.com</span></p><dl><dt>Status:</dt><dd><span class="chip">Live</span></dd><dt>Type:</dt><dd>Local business</dd></dl><a class="pc-shot" href="https://metalmenllc.com/" target="_blank" rel="noopener" tabindex="-1"><img class="pc-img" src="assets/work/metal-men-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a></div></div>
+        <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>STEM Space</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span>thestemspace.org</span></p><dl><dt>Status:</dt><dd><span class="chip soon">Preview</span></dd><dt>Type:</dt><dd>Nonprofit redesign</dd><dt>Pages:</dt><dd>42, each checked against the old site</dd></dl><img class="pc-img" src="assets/work/stem-space-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></div></div>
+        <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>narb</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span>narb.cc</span></p><dl><dt>Status:</dt><dd><span class="chip">Live</span></dd><dt>Type:</dt><dd>Company site</dd><dt>Moved from:</dt><dd>Framer</dd></dl><a class="pc-shot" href="https://narb.cc/" target="_blank" rel="noopener" tabindex="-1"><img class="pc-img" src="assets/work/narb-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a></div></div>
+        <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Our work</p><p class="pc-crumb">Example<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>HVACT</b></p><p class="pc-row"><i><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span><span class="nw">hvac-t</span>.com</span></p><dl><dt>Status:</dt><dd><span class="chip">Live</span></dd><dt>Type:</dt><dd>Web app</dd></dl><a class="pc-shot" href="https://hvac-t.com/" target="_blank" rel="noopener" tabindex="-1"><img class="pc-img" src="assets/work/hvac-t-desktop.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a></div></div>
         <div class="panel"><div class="pc"><p class="pc-top"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>After launch</p><p class="pc-crumb">Looking after<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><b>your site</b></p><ul class="pc-list"><li><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Text, photos and opening hours kept up to date</li><li><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Fixes when something breaks</li><li><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>New pages as the business grows</li><li><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Domain and hosting handled</li></ul></div></div>
       </div>
     </div>

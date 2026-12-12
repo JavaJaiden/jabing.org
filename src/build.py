@@ -90,7 +90,7 @@ STAIR_WIDTH = 22                    # %
 
 def strip():
     def items(hidden):
-        lis = ''.join(f'<li>{svg(ICON[i])}{esc(t)}</li>' for i, t in STRIP)
+        lis = ''.join(f'<li>{svg(ICON[i])}<span>{esc(t)}</span></li>' for i, t in STRIP)
         return f'      <ul{" aria-hidden=\"true\"" if hidden else ""}>{lis}</ul>'
     return '\n'.join([items(False), items(True)])
 
@@ -143,12 +143,12 @@ def panels():
             continue
         p = BY[slug]
         live = bool(p['url'])
-        rows = [('Status:', f'<span class="chip{"" if live else " soon"}">{"Live" if live else "Launching soon"}</span>'),
+        rows = [('Status:', f'<span class="chip{"" if live else " soon"}">{"Live" if live else "Preview"}</span>'),
                 ('Type:', esc(p['kind']))] + [(k, esc(v)) for k, v in EXTRA_FACTS.get(slug, [])]
         dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows)
         out.append(f'        <div class="panel{on}"><div class="pc"><p class="pc-top">{svg(ICON["menu"], "")}Our work</p>'
                    f'<p class="pc-crumb">Example{svg(ICON["chev"], "")}<b>{esc(p["name"])}</b></p>'
-                   f'<p class="pc-row"><i>{svg(ICON["globe"], "")}</i>{esc(p["domain"])}</p><dl>{dl}</dl>'
+                   f'<p class="pc-row"><i>{svg(ICON["globe"], "")}</i><span>{esc(p["domain"])}</span></p><dl>{dl}</dl>'
                    + (f'<a class="pc-shot" {visit(p)} tabindex="-1">{img(slug, "desktop", "pc-img")}</a>' if live
                       else img(slug, "desktop", "pc-img")) + '</div></div>')
     return '\n'.join(out)
@@ -172,8 +172,8 @@ def cases():
             name = esc(p['name'])
             pic_html = f'<div class="case-pic">{shots}</div>'
             site = f'<div class="fact"><b>{esc(p["domain"])}</b><span>New site for</span></div>'
-            status = 'Launching soon'
-            tail = '<p class="note">The new site is built. The old one is still up, so there is no link yet.</p>'
+            status = 'Preview'
+            tail = '<p class="note">This preview shows our redesign. STEM Space still uses its original site.</p>'
         out.append(
             f'        <article class="case" aria-labelledby="case-{s}">\n'
             f'          <p class="tag">{esc(p["kind"])}</p>\n'
