@@ -161,9 +161,9 @@ def cases():
         shots = f'{img(s, "desktop", "d", p["alt"])}{img(s, "phone", "p")}'
         if p['url']:
             # The picture, the name and the domain box all open the site.
-            name = f'<a {visit(p)}>{esc(p["name"])}<span class="sr"> (opens in a new tab)</span></a>'
-            pic_html = (f'<a class="case-pic" {visit(p)} tabindex="-1">{shots}'
-                        f'<span class="open" aria-hidden="true">Open site {ARROW}</span></a>')
+            name = (f'<a {visit(p)}>{esc(p["name"])}<span class="sr"> (opens in a new tab)</span>'
+                    f'<span class="open" aria-hidden="true">Open site {ARROW}</span></a>')
+            pic_html = f'<a class="case-pic" {visit(p)} tabindex="-1">{shots}</a>'
             site = f'<a class="fact" {visit(p)} tabindex="-1"><b>{esc(p["domain"])}</b><span>Website</span></a>'
             status = 'Live'
             tail = (f'<a class="go" {visit(p)}>{CORNER}'
